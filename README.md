@@ -1,49 +1,97 @@
-# ShaifSec ASM — Go MVP
+# ShaifSec Security Headers Analyzer
 
-A local-only external attack-surface inventory tool. It performs a single, authorized HTTP metadata check for a configured root domain; it is not a vulnerability scanner.
+ShaifSec is a FastAPI-based security header scanner inspired by the report layout and workflow of public security header analyzers, but built as an original application with a clean Bootstrap UI and modular backend.
 
-## Requirements and run
+## Features
 
-- Go 1.22+
+- Domain or URL scanning against protected public destinations only.
+- Header analysis for HSTS, CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP, CORP, and COEP.
+- Configurable score and grade engine from 0 to 100.
+- Structured API responses with validation and descriptive errors.
+- SSRF protections for local, private, link-local, multicast, loopback, and reserved destinations.
+- Redirect validation and public-IP resolution checks.
+- Frontend rendering with safe string escaping and copy-to-clipboard support.
 
-```bash
-go run .
+## Project structure
+
+```text
+shaifsec-headers/
+├── app/
+│   ├── api/
+│   │   └── routes.py
+│   ├── core/
+│   │   ├── config.py
+│   │   └── __init__.py
+│   ├── models/
+│   │   └── schemas.py
+│   ├── scanner/
+│   │   ├── header_analyzers.py
+│   │   ├── http_client.py
+│   │   ├── scoring.py
+│   │   ├── url_validation.py
+│   │   └── __init__.py
+│   ├── static/
+│   │   ├── css/style.css
+│   │   └── js/app.js
+│   ├── templates/
+│   │   └── index.html
+│   ├── __init__.py
+│   └── main.py
+├── tests/
+│   ├── test_api.py
+│   ├── test_headers.py
+│   ├── test_scoring.py
+│   └── test_ssrf_protection.py
+├── .env.example
+├── .gitignore
+├── Dockerfile
+├── compose.yaml
+├── pytest.ini
+├── requirements.txt
+└── README.md
 ```
 
-Open <http://127.0.0.1:8080>. The server binds only to loopback.
-The redirect limit defaults to five and can be set to an integer from 0 through 10 with `ASM_MAX_REDIRECTS`.
-
-## Use
-
-1. Enter a bare root domain, such as `example.com` (not a URL, IP address, or hostname with a path).
-2. Acknowledge that you own the domain or have explicit authorization.
-3. Click **Run safe metadata check**.
-
-The acknowledgment is a reminder, not proof of ownership or authorization. The target entered for a check is its scope: the root domain and its subdomains only.
-
-## Security model
-
-- Domain names are normalized to lowercase ASCII using IDNA processing. Trailing dots are normalized; malformed names, ambiguous numeric IP forms, URLs, and IP literals are rejected as root domains.
-- Each request is restricted to its exact root domain and DNS-label-bounded subdomains. It uses HTTPS first, then HTTP only when the HTTPS request fails, with fixed ports 443 and 80.
-- DNS A/AAAA answers are checked before a connection. If any answer is prohibited, the entire hostname is rejected (fail closed). The transport connects to a validated IP address directly rather than resolving the hostname again. The normalized hostname remains the HTTP Host value and TLS SNI, and the connected peer address is checked against the selected validated IP.
-- Redirects are processed one hop at a time (maximum five). Each hop must remain in scope and pass the same DNS/IP checks. Redirect loops, malformed URLs, credentials, unapproved ports/schemes, out-of-scope hosts, and HTTPS-to-HTTP downgrades are rejected. Requests are newly constructed at each hop, so authorization or other sensitive headers are not forwarded.
-- Loopback, private, link-local, shared-address, documentation, benchmarking, multicast, unspecified, and other special-purpose IPv4/IPv6 ranges are blocked. IPv4-mapped IPv6 addresses are evaluated as their IPv4 destination; IPv6 zone identifiers are rejected.
-- HTTP uses HEAD only, standard TLS certificate verification, bounded timeouts, at most 32 KiB of response headers, and at most 1 KiB of response body data read. Work is limited to four concurrent checks and one request per host at a time; excess checks are rejected rather than queued without bound.
-- Request bodies and HTTP server headers are bounded, and request cancellation is honored. Dashboard errors are categorized without exposing internal error details; scan failures are not logged with URLs, query strings, credentials, or headers.
-
-## Tests
-
-Run the deterministic unit and local-network tests with:
+## Installation
 
 ```bash
-go test ./...
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-The tests inject resolver and dialer dependencies; they do not contact public DNS or external targets.
+## Run locally
 
-## Limitations and lab use
+```bash
+source .venv/bin/activate
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+```
 
-- This MVP checks only the entered root domain and safe HTTP metadata. It does not enumerate subdomains, scan ports, exploit systems, retry indefinitely, or assert vulnerabilities.
-- Internal/private destinations are not enabled. There is no private-network lab mode; do not make one by relying on the authorization checkbox. Any future lab capability should be a separately configured, isolated scope with explicit network controls and should not weaken the public-target defaults.
-- DNS infrastructure and the remote server remain outside this application's control. Pinning prevents a second DNS lookup between validation and connection, but cannot protect against routing manipulation, compromised host networking, malicious public endpoints, or vulnerabilities in Go or system TLS/network components.
-- This is a learning/portfolio MVP, not a production scanning service. Keep it on loopback; do not expose it publicly. A production deployment additionally needs authentication, durable authorization/scope records, audit logging, egress firewalling, and operational abuse controls.
+Then open `http://localhost:8000`.
+
+## Run tests
+
+```bash
+source .venv/bin/activate
+python -m pytest -q
+```
+
+## Docker
+
+```bash
+docker build -t shaifsec .
+docker run --rm -p 8000:8000 shaifsec
+```
+
+or with Docker Compose:
+
+```bash
+docker compose up --build
+```
+
+## Security notes
+
+- The application limits scans to non-private destinations and resolves DNS before connection.
+- Redirects are revalidated before following them.
+- The tool intentionally does not execute target content and is designed for authorized testing only.
+- This is not a substitute for a full application security assessment.

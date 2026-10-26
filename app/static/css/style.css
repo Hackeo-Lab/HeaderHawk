@@ -1,0 +1,230 @@
+:root {
+  --primary: #d8562a;
+  --primary-dark: #b94220;
+  --primary-soft: #fff1eb;
+  --accent: #0f4c81;
+  --bg: #f5f8fb;
+  --panel: #ffffff;
+  --text: #18232f;
+  --muted: #586777;
+  --border: #dfeaf3;
+  --success: #1f8f5f;
+  --warning: #dca64b;
+  --danger: #c74141;
+  --shadow: 0 18px 45px rgba(36, 42, 56, 0.08);
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.site-header {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), #f7a32d);
+  color: #fff;
+  font-weight: 700;
+}
+
+.navbar-brand,
+.nav-link {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.hero {
+  background: linear-gradient(135deg, rgba(255, 241, 235, 0.85), rgba(223, 234, 243, 0.7));
+  border: 1px solid var(--border);
+  border-radius: 24px;
+}
+
+.eyebrow {
+  color: var(--primary-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.scan-form input {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border: none;
+  border-radius: 14px;
+  font-weight: 600;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.panel {
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.summary-card {
+  padding: 1.25rem;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.summary-label,
+.meta-label {
+  display: inline-block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+}
+
+.summary-value,
+.meta-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  word-break: break-word;
+  margin: 0;
+}
+
+.grade-badge {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.header-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.header-badge {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.header-badge.present {
+  background: rgba(31, 143, 95, 0.12);
+  color: var(--success);
+}
+
+.header-badge.missing {
+  background: rgba(199, 65, 65, 0.12);
+  color: var(--danger);
+}
+
+.header-badge.misconfigured {
+  background: rgba(220, 166, 75, 0.15);
+  color: #9a6b12;
+}
+
+.finding-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: #fbfdff;
+}
+
+.finding-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.finding-title {
+  font-weight: 700;
+  margin: 0;
+}
+
+.finding-status {
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.72rem;
+  text-transform: capitalize;
+}
+
+.finding-status.present {
+  background: rgba(31, 143, 95, 0.12);
+  color: var(--success);
+}
+
+.finding-status.misconfigured {
+  background: rgba(220, 166, 75, 0.15);
+  color: #9a6b12;
+}
+
+.finding-status.missing {
+  background: rgba(199, 65, 65, 0.12);
+  color: var(--danger);
+}
+
+.finding-body {
+  color: var(--muted);
+}
+
+.finding-body strong {
+  color: var(--text);
+}
+
+.raw-headers {
+  white-space: pre-wrap;
+  background: #f5f8fb;
+  border-radius: 14px;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--text);
+  min-height: 220px;
+  margin: 0;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: #fff;
+  margin-top: 3rem;
+}
+
+@media (max-width: 767px) {
+  .summary-card {
+    min-height: 120px;
+  }
+
+  .finding-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

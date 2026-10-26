@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShaifSec Security Headers Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar navbar-expand-lg container py-3">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+          <span class="brand-mark">S</span>
+          <span>ShaifSec</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+            <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Documentation</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">API</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container py-5">
+      <section class="hero card shadow-sm border-0 mb-4">
+        <div class="card-body p-4 p-lg-5">
+          <p class="eyebrow">Find Vulnerabilities Before Attackers Do</p>
+          <h1 class="display-5 fw-bold mb-3">Scan Your Website Security Headers</h1>
+          <form id="scanForm" class="scan-form" novalidate>
+            <div class="row g-3 align-items-center">
+              <div class="col-lg-8">
+                <label class="visually-hidden" for="targetUrl">Target URL</label>
+                <input
+                  id="targetUrl"
+                  name="url"
+                  class="form-control form-control-lg"
+                  type="url"
+                  placeholder="https://example.com"
+                  required
+                />
+              </div>
+              <div class="col-lg-4 d-grid">
+                <button id="scanButton" class="btn btn-primary btn-lg" type="submit">Scan</button>
+              </div>
+            </div>
+            <div class="form-check mt-3">
+              <input class="form-check-input" type="checkbox" id="followRedirects" checked />
+              <label class="form-check-label" for="followRedirects">Follow redirects</label>
+            </div>
+            <div id="scanError" class="alert alert-danger mt-3 d-none" role="alert"></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="resultsPanel" class="d-none">
+        <div class="row g-4 summary-grid mb-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="summary-card panel">
+              <span class="summary-label">Overall grade</span>
+              <div id="grade" class="grade-badge">A</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="summary-card panel">
+              <span class="summary-label">Score</span>
+              <div id="score" class="summary-value">0</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="summary-card panel">
+              <span class="summary-label">Status code</span>
+              <div id="statusCode" class="summary-value">0</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="summary-card panel">
+              <span class="summary-label">Response time</span>
+              <div id="responseTime" class="summary-value">0 ms</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel mb-4 p-4">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <p class="meta-label">Requested URL</p>
+              <p id="requestedUrl" class="meta-value"></p>
+            </div>
+            <div class="col-md-6">
+              <p class="meta-label">Final URL</p>
+              <p id="finalUrl" class="meta-value"></p>
+            </div>
+            <div class="col-md-6">
+              <p class="meta-label">Scanned at</p>
+              <p id="scannedAt" class="meta-value"></p>
+            </div>
+            <div class="col-md-6">
+              <p class="meta-label">Detected headers</p>
+              <div id="headerBadges" class="header-badges"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="panel p-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h4 mb-0">Missing or Misconfigured Headers</h2>
+              </div>
+              <div id="findingsList" class="findings-list"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="panel p-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h4 mb-0">Raw Response Headers</h2>
+                <button id="copyHeadersButton" type="button" class="btn btn-outline-primary btn-sm">Copy</button>
+              </div>
+              <pre id="rawHeaders" class="raw-headers"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container py-4 text-center">
+        <p class="mb-0">© 2026 ShaifSec Security Headers Analyzer. This tool is for authorized security testing and assessment.</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>

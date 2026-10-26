@@ -1,0 +1,12 @@
+services:
+  shaifsec:
+    build: .
+    container_name: shaifsec-app
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
